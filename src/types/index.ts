@@ -1,31 +1,31 @@
-export interface Columna<T> {
+export type Columna<T> = {
   cabecera: string;
   clave: keyof T;
-}
+};
 
-export interface MatriculaActiva {
+export type MatriculaActiva = {
   tipo: 'ACTIVA';
   asignaturas: string[];
-}
+};
 
-export interface MatriculaSuspendida {
+export type MatriculaSuspendida = {
   tipo: 'SUSPENDIDA';
   motivoSuspension: string;
-}
+};
 
-export interface MatriculaFinalizada {
+export type MatriculaFinalizada = {
   tipo: 'FINALIZADA';
   notaMedia: number;
-}
+};
 
 export type EstadoMatricula =
   | MatriculaActiva
   | MatriculaSuspendida
   | MatriculaFinalizada;
 
-export interface Estudiante {
+export type Estudiante = {
   id: string;
   nombre: string;
   email: string;
   estado: EstadoMatricula;
-}
+};

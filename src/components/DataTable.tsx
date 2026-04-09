@@ -1,4 +1,4 @@
-import { Columna } from '../types';
+import type { Columna } from '../types/index';
 
 interface DataTableProps<T> {
   datos: T[];
@@ -12,10 +12,7 @@ export function DataTable<T extends { id: string }>({ datos, columnas }: DataTab
         <thead className="bg-gray-50">
           <tr>
             {columnas.map((col) => (
-              <th
-                key={String(col.clave)}
-                className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
-              >
+              <th key={String(col.clave)} className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
                 {col.cabecera}
               </th>
             ))}
@@ -23,12 +20,9 @@ export function DataTable<T extends { id: string }>({ datos, columnas }: DataTab
         </thead>
         <tbody className="bg-white divide-y divide-gray-200">
           {datos.map((fila) => (
-            <tr key={fila.id} className="hover:bg-gray-50 transition-colors">
+            <tr key={fila.id} className="hover:bg-gray-50">
               {columnas.map((col) => (
-                <td
-                  key={String(col.clave)}
-                  className="px-6 py-4 whitespace-nowrap text-sm text-gray-900"
-                >
+                <td key={String(col.clave)} className="px-6 py-4 text-sm text-gray-900">
                   {String(fila[col.clave])}
                 </td>
               ))}
